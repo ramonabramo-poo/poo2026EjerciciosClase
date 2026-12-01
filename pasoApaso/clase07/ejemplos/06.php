@@ -46,7 +46,19 @@ $datos = [
             </tr>
         </thead>
         <tbody>
-
+            <tr>
+                <?php
+                // echo "<td>" . $datos[0]["nombre"] . "</td>";
+                echo "<td>{$datos[0]["nombre"]}</td>";
+                ?>
+                <td> <?= $datos[0]["curso"] ?></td>
+                <td> <?= $datos[0]["nota"] ?></td>
+            </tr>
+            <tr>
+                <td><?= $datos[1]["nombre"] ?></td>
+                <td><?= $datos[1]["curso"] ?></td>
+                <td><?= $datos[1]["nota"] ?></td>
+            </tr>
         </tbody>
     </table>
 </body>
