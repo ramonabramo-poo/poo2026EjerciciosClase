@@ -52,9 +52,18 @@ $datos = [
     <table>
         <thead>
             <tr>
-                <th>Nombre</th>
-                <th>Curso</th>
-                <th>Nota</th>
+                <?php
+                // opcion1 
+                // foreach ($datos[0] as $campo => $valor) {
+                //     echo "<th>{$campo}</th>";
+                // }
+
+                // opcion2
+                $campos = array_keys($datos[0]);
+                foreach ($campos as $campo) {
+                    echo "<th>{$campo}</th>";
+                }
+                ?>
             </tr>
         </thead>
         <tbody>
@@ -62,6 +71,20 @@ $datos = [
             foreach ($datos as $registro) {
                 echo "<tr>";
                 foreach ($registro as $valor) {
+                    if (is_bool($valor)) {
+                        // if ($valor) {
+                        //     $valor = '👌';
+                        // } else {
+                        //     $valor = '⛔';
+                        // }
+                        // $valor = $valor ? '👌' : '⛔';
+                        $emojis = [
+                            '⛔',
+                            '👌',
+                        ];
+                        $valor = $emojis[(int)$valor];
+                    }
+
                     echo "<td>$valor</td>";
                 }
                 echo "</tr>";
