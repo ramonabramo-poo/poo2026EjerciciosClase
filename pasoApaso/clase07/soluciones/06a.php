@@ -77,12 +77,12 @@ $datos = [
                         // } else {
                         //     $valor = '⛔';
                         // }
-                        // $valor = $valor ? '👌' : '⛔';
-                        $emojis = [
-                            '⛔',
-                            '👌',
-                        ];
-                        $valor = $emojis[(int)$valor];
+                        $valor = $valor ? '👌' : '⛔';
+                        // $emojis = [
+                        //     '⛔',
+                        //     '👌',
+                        // ];
+                        // $valor = $emojis[(int)$valor];
                     }
 
                     echo "<td>$valor</td>";

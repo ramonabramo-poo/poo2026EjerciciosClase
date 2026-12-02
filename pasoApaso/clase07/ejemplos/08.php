@@ -1,8 +1,29 @@
 <?php
-$registro = [];
+
+// declaro e inicializo variable
+$registro = []; // almacena los datos del formulario
+
 if (isset($_GET['boton'])) {
     $registro = $_GET;
 }
+// no recomendable (trutty)
+// if ($_GET) {
+//     $registro = $_GET;
+// }
+
+// con empty
+// if (!empty($_GET)) {
+//     $registro = $_GET;
+// }
+
+// controlador
+if (empty($registro)) {
+    $vista = "08formulario.php";
+} else {
+    $vista = "08listar.php";
+}
+
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -14,32 +35,11 @@ if (isset($_GET['boton'])) {
 </head>
 
 <body>
-    <form method="get">
-        <div>
-            <label for="nombre">Nombre</label>
-            <input type="text" name="nombre" id="nombre">
-        </div>
-        <div>
-            <label for="apellido">Apellido</label>
-            <input type="text" name="apellido" id="apellido">
-        </div>
-        <div>
-            <button type="submit" name="boton">Enviar</button>
-        </div>
-    </form>
-    <table>
-        <tr>
-            <th>Nombre</th>
-            <th>Apellido</th>
-        </tr>
-        <tr>
-            <?php
-            foreach ($registro as $valor) {
-                echo "<td>$valor</td>";
-            }
-            ?>
-        </tr>
-    </table>
+    <?php
+    include $vista;
+    ?>
+
 </body>
+
 
 </html>
