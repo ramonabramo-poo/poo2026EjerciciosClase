@@ -1,6 +1,8 @@
 <?php
+// arrancar sesion
 session_start();
 
+// inicializar la variable de session
 if (!isset($_SESSION['contador'])) {
     $_SESSION['contador'] = 0;
 }
