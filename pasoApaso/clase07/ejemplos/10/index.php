@@ -7,7 +7,8 @@ function dd(mixed $dato): void
     var_dump($dato);
 }
 
-function encode(mixed $dato)
+
+function encode(mixed $dato): string
 {
     return htmlspecialchars($dato);
 }
@@ -23,6 +24,7 @@ if (isset($_GET['guardar'])) {
     $nombre = trim($_GET['nombre'] ?? '');
     $edad = trim($_GET['edad'] ?? '');
     $correo = trim($_GET['correo'] ?? '');
+    
 
     $_SESSION['registros'][] = [
         'nombre' => $nombre,
@@ -42,8 +44,10 @@ $registros = $_SESSION['registros'];
 $contenido = 'views\formulario.php';
 
 if (empty($registros)) {
+    // si no hay datos metidos en la variable de sesion, mostrar mensaje de que no hay datos
     $listado = 'views\sinDatos.php';
 } else {
+    // si hay datos metidos en la variable de sesion, mostrar la tabla con los datos
     $listado = 'views\listar.php';
 }
 
@@ -64,8 +68,6 @@ if (empty($registros)) {
         <?php
         include $contenido;
         include $listado;
-
-
         ?>
     </main>
 </body>

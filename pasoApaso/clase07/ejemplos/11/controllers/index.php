@@ -1,6 +1,6 @@
 <?php
 
-require_once 'componentes/tablaRegistros.php';
+require_once 'components/tablaRegistros.php';
 
 function accionGuardar(): void
 {
@@ -28,16 +28,19 @@ function accionLimpiar(): void
 
 function accionListar(): string
 {
+    // obtener los registros de la sesión
     $registros = $_SESSION['registros'];
 
-    $html = render('vistas/formulario.php', [
-        'titulo' => encode('Añadir Usuario'),
+    // muestro el formulario
+    $html = render('views/formulario.php', [
+        'titulo' => encode('Añadir Usuario')
     ]);
 
+    // muestro los datos
     $html .= widgetMostrarRegistros(
         $registros,
         'Resultados',
-        ['Nombre', 'Edad', 'Correo']
+        ['nombre', 'edad', 'correo']
     );
 
     return $html;
@@ -50,9 +53,12 @@ if (!isset($_SESSION['registros'])) {
 
 // Enrutador del controlador: ejecutar la acción correspondiente
 if (isset($_GET['boton'])) {
+    // si he apretado el boton de guardar en el formulario llamo a la accion guardar
     accionGuardar();
 } elseif (isset($_GET['limpiar'])) {
+    // si he apretado el boton de limpiar llamo a la accion limpiar
     accionLimpiar();
 } else {
+    // si no he apretado ningun boton llamo a la accion listar
     $contenido = accionListar();
 }

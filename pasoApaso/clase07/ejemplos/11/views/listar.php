@@ -8,16 +8,16 @@
     <table id="resultsTable">
         <thead>
             <tr>
-                <?php foreach ($columnas as $columna): ?>
-                    <th><?= $columna ?></th>
-                <?php endforeach; ?>
+                <?php foreach ($columnas as $columna) {
+                    echo "<th>{$columna}</th>";
+                } ?>
             </tr>
         </thead>
         <tbody id="tableBody">
             <?php foreach ($registros as $registro): ?>
                 <tr>
-                    <?php foreach ($registro as $valor): ?>
-                        <td><?= $valor ?></td>
+                    <?php foreach ($columnas as $campo): ?>
+                        <td><?= $registro[$campo] ?></td>
                     <?php endforeach; ?>
                 </tr>
             <?php endforeach; ?>

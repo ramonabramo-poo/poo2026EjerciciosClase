@@ -14,5 +14,7 @@
             <input type="email" id="correo" name="correo" required>
         </div>
         <button type="submit" name="guardar">Guardar</button>
+
     </form>
+
 </section>

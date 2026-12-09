@@ -3,7 +3,7 @@ session_start();
 
 require_once 'app/app.php';
 require_once 'helpers/html.php';
-require_once 'controladores/index.php';
+require_once 'controllers/index.php';
 ?>
 <!DOCTYPE html>
 <html lang="es">

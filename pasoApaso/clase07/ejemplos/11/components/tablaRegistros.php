@@ -7,28 +7,28 @@ function widgetMostrarRegistros(
     array $columnas = [],
     string $mensajeVacio = 'No hay datos guardados todavía.'
 ): string {
+    $salida = '';
     $tituloLimpio = encode($titulo);
 
     if (empty($registros)) {
-        return render('vistas/sinDatos.php', [
+        $salida = render('views/sinDatos.php', [
             'titulo' => $tituloLimpio,
             'mensaje' => encode($mensajeVacio),
         ]);
+    } else {
+
+        // Si no se indican encabezados, se usan las claves del primer registro
+        if (empty($columnas)) {
+            $columnas = array_keys($registros[0]);
+        }
+
+
+        $salida = render('views/listar.php', [
+            'titulo' => $tituloLimpio,
+            'columnas' => $columnas,
+            'registros' => encodeRegistros($registros),
+        ]);
     }
 
-    // Si no se indican encabezados, se usan las claves del primer registro
-    if (empty($columnas)) {
-        $columnas = array_keys($registros[0]);
-    }
-
-    $columnasLimpias = [];
-    foreach ($columnas as $columna) {
-        $columnasLimpias[] = encode($columna);
-    }
-
-    return render('vistas/listar.php', [
-        'titulo' => $tituloLimpio,
-        'columnas' => $columnasLimpias,
-        'registros' => encodeRegistros($registros),
-    ]);
+    return $salida;
 }
