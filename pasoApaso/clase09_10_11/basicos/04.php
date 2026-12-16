@@ -26,3 +26,22 @@ $anchos = [
 ];
 
 const NUMERO = 5;
+
+
+
+$salida = (function (array $anchos, int $numeroElementos): string {
+    // me quedo con los primeros NUMERO elementos del array
+    $anchos = array_slice($anchos, 0, $numeroElementos);
+
+    $salida = '<div style="display: flex; flex-direction: column; gap: 10px;">';
+    foreach ($anchos as $ancho) {
+        $salida .= "<div style='width:{$ancho}; height: 50px; background-color: black;'></div>";
+    }
+    $salida .= '</div>';
+    return $salida;
+})($anchos, NUMERO);
+
+
+?>
+
+<?= $salida ?>
