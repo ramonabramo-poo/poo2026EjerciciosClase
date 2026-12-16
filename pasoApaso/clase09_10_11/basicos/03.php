@@ -39,8 +39,16 @@ foreach ($colores as $color) {
     $salida .= "<div style='background-color:{$color}'>&nbsp; </div>";
 }
 
+$salida1 = '<ul>';
+foreach ($datos as $nombreCampo => $valorCampo) {
+    $salida1 .= "<li>{$nombreCampo}: {$valorCampo}</li>";
+    // $salida1 .= '<li>' . $nombreCampo . ': ' . $valorCampo . '</li>';
+}
+$salida1 .= '</ul>';
 
 ?>
+
+
 
 <?= $salida ?>
 
