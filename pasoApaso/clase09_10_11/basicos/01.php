@@ -1,5 +1,5 @@
 <?php
-// imprimir numeros del 1 al 10
+// imprimir numeros del 1 al 10 con for
 
 // declarar constantes y variables
 const INICIO = 1;
@@ -20,5 +20,5 @@ for ($i = INICIO; $i <= FIN; $i++) {
 </div>
 
 <div>
-    <?= implode(' ', $salida1) ?>
+    <?= implode(', ', $salida1) ?>
 </div>
