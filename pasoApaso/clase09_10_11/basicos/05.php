@@ -12,6 +12,32 @@
 </div>
 */
 
+function  barras1(array $colores, array $anchos, int $numero): string
+{
+    $colores = array_values($colores);
+    $anchos = array_values($anchos);
+
+    $salida = '<div style="display: flex; flex-direction: column; gap: 10px;">';
+
+    for ($c = 0; $c < $numero; $c++) {
+        $salida .= "<div style='width: {$anchos[$c]}; height: 50px; background-color: {$colores[$c]};'></div>";
+    }
+    $salida .= '</div>';
+    return $salida;
+}
+
+function barras2(array $colores, array $anchos, int $numero): string
+{
+    $colores = array_values(array_slice($colores, 0, $numero));
+    $anchos = array_values(array_slice($anchos, 0, $numero));
+
+    $salida = '<div style="display: flex; flex-direction: column; gap: 10px;">';
+    foreach ($colores as $indice => $color) {
+        $salida .= "<div style='width: {$anchos[$indice]}; height: 50px; background-color: {$color};'></div>";
+    }
+    $salida .= '</div>';
+    return $salida;
+}
 
 $anchos = [
     '100px',
@@ -38,3 +64,9 @@ $colores = [
 ];
 
 const NUMERO = 5;
+
+// $salida = barras1($colores, $anchos, NUMERO);
+$salida = barras2($colores, $anchos, NUMERO);
+
+?>
+<?= $salida ?>

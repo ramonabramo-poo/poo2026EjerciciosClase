@@ -12,6 +12,43 @@
 </div>
 */
 
+function barras1(array $anchos, int $numero): string
+{
+    $anchos = array_values(array_slice($anchos, 0, $numero));
+    $salida = '<div style="display: flex; flex-direction: column; gap: 10px;">';
+    for ($i = 0; $i < $numero; $i++) {
+        $salida .= "<div style='width:{$anchos[$i]}; height: 50px; background-color: black;'></div>";
+    }
+    $salida .= '</div>';
+    return $salida;
+}
+
+
+function barras2(array $anchos, int $numero): string
+{
+    $anchos = array_slice($anchos, 0, $numero);
+    $salida = '<div style="display: flex; flex-direction: column; gap: 10px;">';
+    foreach ($anchos as $ancho) {
+        $salida .= "<div style='width:{$ancho}; height: 50px; background-color: black;'></div>";
+    }
+    $salida .= '</div>';
+    return $salida;
+}
+
+function barras3(array $anchos, int $numero): string
+{
+    $anchos = array_values(array_slice($anchos, 0, $numero));
+    $salida = '<div style="display: flex; flex-direction: column; gap: 10px;">';
+    $anchosMapeados = array_map(
+        fn($ancho) => "<div style='width:{$ancho}; height: 50px; background-color: black;'></div>",
+        $anchos
+    );
+
+    $salida .= implode('', $anchosMapeados);
+    $salida .= '</div>';
+    return $salida;
+}
+
 
 $anchos = [
     '100px',
@@ -27,19 +64,10 @@ $anchos = [
 
 const NUMERO = 5;
 
+// $salida = barras1($anchos, NUMERO);
+// $salida = barras2($anchos, NUMERO);
+$salida = barras3($anchos, NUMERO);
 
-
-$salida = (function (array $anchos, int $numeroElementos): string {
-    // me quedo con los primeros NUMERO elementos del array
-    $anchos = array_slice($anchos, 0, $numeroElementos);
-
-    $salida = '<div style="display: flex; flex-direction: column; gap: 10px;">';
-    foreach ($anchos as $ancho) {
-        $salida .= "<div style='width:{$ancho}; height: 50px; background-color: black;'></div>";
-    }
-    $salida .= '</div>';
-    return $salida;
-})($anchos, NUMERO);
 
 
 ?>
