@@ -39,6 +39,19 @@ function barras2(array $colores, array $anchos, int $numero): string
     return $salida;
 }
 
+function barras3(array $colores, array $anchos, int $numero): string
+{
+    $colores = array_values(array_slice($colores, 0, $numero));
+    $anchos = array_values(array_slice($anchos, 0, $numero));
+
+    $salida = '<div style="display: flex; flex-direction: column; gap: 10px;">';
+    $salida .= implode('', array_map(function ($color, $ancho) {
+        return "<div style='width: {$ancho}; height: 50px; background-color: {$color};'></div>";
+    }, $colores, $anchos));
+    $salida .= '</div>';
+    return $salida;
+}
+
 $anchos = [
     '100px',
     '200px',
@@ -62,6 +75,8 @@ $colores = [
     'brown',
     'gray',
 ];
+
+
 
 const NUMERO = 5;
 
